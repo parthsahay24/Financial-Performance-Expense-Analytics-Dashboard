@@ -1,11 +1,6 @@
 # Alteryx Workflow Documentation
 ## Financial Performance & Expense Analytics Dashboard
 
-**Workflow Name:** `FP_Expense_Analytics_ETL.yxmd`  
-**Designer Version:** Alteryx Designer 23.x  
-**Last Updated:** April 2026  
-**Author:** Analytics Team  
-
 ---
 
 ## Workflow Overview
@@ -336,4 +331,4 @@ After running the workflow, verify:
 
 ---
 
-*Document maintained by Analytics Team. Last workflow validation: April 2026.*
+

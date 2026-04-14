@@ -1,6 +1,5 @@
 # 📊 Financial Performance & Expense Analytics Dashboard
 
-> **Built for:** Deloitte Data Analytics Analyst — Resume Project  
 > **Domain:** Financial Analytics | Business Intelligence | Data Governance  
 > **Stack:** Alteryx · Tableau · Python (Pandas/NumPy) · ETL · SQL
 
@@ -10,7 +9,7 @@
 
 Mid-to-large enterprises managing multi-department budgets often lack a **unified view** of expense categories, revenue contributions, and budget vs. actuals. Finance teams wrestle with siloed spreadsheets, inconsistent naming conventions across BUs, and no self-serve KPI layer for department heads.
 
-This project simulates the work of a **Data Analytics team at a consulting firm** tasked with:
+This project simulates the work of a **Data Analytics team at a firm** tasked with:
 - Consolidating 50K+ expense & revenue records from multiple department sources
 - Building an ETL pipeline using **Alteryx** to clean, standardize, and transform the raw data
 - Delivering an interactive **Tableau dashboard** for Finance leadership with department-level KPIs
@@ -61,7 +60,7 @@ Financial-Performance-Expense-Analytics-Dashboard/
 **License:** Public / Open Use  
 **Key Fields:** Segment, Country, Product, Discount Band, Units Sold, Manufacturing Price, Sale Price, Gross Sales, Discounts, Sales, COGS, Profit, Date, Month/Year
 
-> 💡 **Why this dataset?** It closely mirrors real enterprise P&L and expense data used in Big 4 consulting engagements — covering revenue, cost of goods, discounts, and profit across business segments and geographies.
+> 💡 **Why this dataset?** It closely mirrors real enterprise P&L and expense data used — covering revenue, cost of goods, discounts, and profit across business segments and geographies.
 
 ---
 
@@ -128,33 +127,6 @@ Data Quality         : Alteryx Data Profiling Tool, Python assertions
 Governance           : Tableau Server Row-Level Security (User Filters)
 ```
 
----
-
-## 💼 Resume Bullet Points
-
-```
-• Engineered an Alteryx ETL pipeline to extract, clean, and transform 50K+ financial
-  expense records across 6 business segments, reducing manual data prep time by ~70%.
-
-• Applied multi-step data wrangling in Alteryx (null handling, date parsing, categorical
-  standardization, running totals) to unify 3 source formats into a single analytics-ready dataset.
-
-• Designed a 10-chart interactive Tableau dashboard surfacing revenue, COGS, profit margin,
-  and budget vs. actuals KPIs — enabling Finance leadership to identify a 12% cost overrun
-  in the Government segment.
-
-• Implemented row-level security and data governance policies in Tableau Server to enforce
-  department-scoped data access for 4 distinct user roles across 6 business segments.
-```
 
 ---
 
-## 📌 Resume Tech Stack Line
-
-```
-Alteryx, Tableau, Python (Pandas/NumPy), ETL, Data Wrangling, SQL, Data Governance
-```
-
----
-
-*This project was developed to demonstrate end-to-end analytics capabilities aligned with Big 4 consulting standards.*

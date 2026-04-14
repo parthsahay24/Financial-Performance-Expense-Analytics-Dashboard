@@ -1,11 +1,5 @@
 # Data Governance & RBAC Policy
 ## Financial Performance & Expense Analytics Dashboard
-
-**Policy Version:** 1.0  
-**Classification:** Internal — Finance Department  
-**Last Updated:** April 2026  
-**Owner:** Analytics Team / Finance Data Steward  
-
 ---
 
 ## Overview
@@ -148,6 +142,3 @@ END)
 - Internal Finance Data Policy v2.3 (available on company SharePoint)
 
 ---
-
-*Approved by: Finance Data Steward | Analytics Team Lead*  
-*Next review date: July 2026*

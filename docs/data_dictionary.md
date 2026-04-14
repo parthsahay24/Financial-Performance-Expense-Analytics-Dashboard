@@ -1,10 +1,6 @@
 # Data Dictionary
 ## Financial Performance & Expense Analytics Dashboard
 
-**Version:** 1.0  
-**Data Owner:** Analytics Team  
-**Last Updated:** April 2026  
-
 ---
 
 ## Source Dataset
@@ -102,4 +98,3 @@ This file supplements the raw dataset with planned financial targets.
 
 ---
 
-*Maintained by Analytics Team. For field-level questions contact the Data Owner.*

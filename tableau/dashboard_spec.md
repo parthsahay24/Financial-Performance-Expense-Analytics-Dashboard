@@ -309,4 +309,3 @@ See `docs/data_governance.md` for the full RBAC setup.
 
 ---
 
-*Dashboard design follows Deloitte internal BI guidelines for Financial Services dashboards.*
