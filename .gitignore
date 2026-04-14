@@ -1,0 +1,48 @@
+# Data files — do not commit raw data to version control
+data/raw/
+data/processed/
+data/sample/
+*.csv
+*.xlsx
+*.xls
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Alteryx workflow files (binary — track docs only)
+*.yxmd
+*.yxmc
+*.yxwz
+*.yxdb
+
+# Tableau workbook files (binary — track spec docs only)
+*.twb
+*.twbx
+*.tds
+*.tdsx
+*.hyper
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+etl_pipeline.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
