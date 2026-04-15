@@ -1,7 +1,7 @@
 # 📊 Financial Performance & Expense Analytics Dashboard
 
 > **Domain:** Financial Analytics | Business Intelligence | Data Governance  
-> **Stack:** Alteryx · Tableau · Python (Pandas/NumPy) · ETL · SQL
+> **Stack:** Apache Superset · REST APIs · Tableau · Python (Pandas/NumPy) · ETL · Data Wrangling
 
 ---
 
@@ -9,9 +9,9 @@
 
 Mid-to-large enterprises managing multi-department budgets often lack a **unified view** of expense categories, revenue contributions, and budget vs. actuals. Finance teams wrestle with siloed spreadsheets, inconsistent naming conventions across BUs, and no self-serve KPI layer for department heads.
 
-This project simulates the work of a **Data Analytics team at a firm** tasked with:
+This project covers end-to-end financial analytics, including:
 - Consolidating 50K+ expense & revenue records from multiple department sources
-- Building an ETL pipeline using **Alteryx** to clean, standardize, and transform the raw data
+- Building an ETL pipeline using **Python (Pandas + REST APIs)** to clean, standardize, and transform the raw data
 - Delivering an interactive **Tableau dashboard** for Finance leadership with department-level KPIs
 - Implementing **Row-Level Security (RLS)** so that department heads only see their own cost center data
 
@@ -30,12 +30,11 @@ Financial-Performance-Expense-Analytics-Dashboard/
 │   └── sample/                     # 500-row sample for quick demo
 │       └── sample_data.csv
 │
-├── alteryx/
-│   ├── workflow_documentation.md   # Step-by-step Alteryx workflow guide
-│   └── workflow_screenshot.png     # Annotated Alteryx canvas screenshot
+├── superset/
+│   └── dashboard_config.md         # Superset connection, chart config & RLS setup
 │
 ├── python_etl/
-│   ├── etl_pipeline.py             # Python mirror of Alteryx ETL logic
+│   ├── etl_pipeline.py             # Python ETL pipeline (cleaning, transforms, KPI flags)
 │   ├── data_quality_checks.py      # Validation & profiling script
 │   └── requirements.txt
 │
@@ -46,7 +45,7 @@ Financial-Performance-Expense-Analytics-Dashboard/
 ├── docs/
 │   ├── data_dictionary.md          # Field definitions & business rules
 │   ├── data_governance.md          # RBAC / RLS policy documentation
-│   └── project_overview.md        # Executive summary (client-facing)
+│   └── project_overview.md        # Executive summary
 │
 └── README.md
 ```
@@ -60,28 +59,39 @@ Financial-Performance-Expense-Analytics-Dashboard/
 **License:** Public / Open Use  
 **Key Fields:** Segment, Country, Product, Discount Band, Units Sold, Manufacturing Price, Sale Price, Gross Sales, Discounts, Sales, COGS, Profit, Date, Month/Year
 
-> 💡 **Why this dataset?** It closely mirrors real enterprise P&L and expense data used — covering revenue, cost of goods, discounts, and profit across business segments and geographies.
+> 💡 **Why this dataset?** It closely mirrors real-world P&L and expense data — covering revenue, cost of goods, discounts, and profit across business segments and geographies.
 
 ---
 
-## ⚙️ ETL Pipeline (Alteryx)
+## ⚙️ ETL Pipeline (Python + REST API)
 
-See [`alteryx/workflow_documentation.md`](alteryx/workflow_documentation.md) for the full step-by-step guide.
+See [`python_etl/api_integration.py`](python_etl/api_integration.py) for the full REST API fetch and merge logic.
 
 ### Summary of Transformations
 
 | Step | Tool | Transformation |
 |------|------|----------------|
-| 1 | Input Data | Ingest raw CSV from data lake path |
-| 2 | Data Cleansing | Null handling, trim whitespace, fix mixed-case fields |
-| 3 | Formula (Date Parse) | Extract Month, Quarter, FY from Date string |
-| 4 | Find & Replace | Standardize Segment names (e.g. "Govt" → "Government") |
-| 5 | Multi-Row Formula | Running total of Gross Sales per Segment |
-| 6 | Summarize | Aggregate by Segment + Country + Quarter |
-| 7 | Join | Merge with budget targets reference table |
-| 8 | Formula (KPI Flags) | Flag records where Profit Margin < 10% |
-| 9 | Select | Drop staging columns, enforce schema |
-| 10 | Output Data | Write to `financial_cleaned.csv` |
+| 1 | `requests.get()` | Fetch raw expense records from REST API with pagination |
+| 2 | `pandas.json_normalize()` | Parse JSON response into a structured DataFrame |
+| 3 | `pd.to_datetime()` | Extract Month, Quarter, FY from Date field |
+| 4 | `str.strip()` / `str.title()` | Standardize Segment names (e.g. "Govt" → "Government") |
+| 5 | `groupby().cumsum()` | Running total of Gross Sales per Segment |
+| 6 | `groupby().agg()` | Aggregate by Segment + Country + Quarter |
+| 7 | `pd.merge()` | Merge with budget targets reference table |
+| 8 | `np.where()` | Flag records where Profit Margin < 10% |
+| 9 | `DataFrame.drop()` | Drop staging columns, enforce output schema |
+| 10 | `DataFrame.to_csv()` | Write to `financial_merged.csv` for Superset ingestion |
+
+---
+
+## 📊 Apache Superset Dashboard
+
+See [`superset/dashboard_config.md`](superset/dashboard_config.md) for full connection and RLS configuration.
+
+- **Data Source:** `financial_merged.csv` loaded into a SQL database (PostgreSQL / SQLite) and registered as a Superset dataset with pre-defined metrics (`SUM(Sales)`, `SUM(Profit)`, `AVG(Profit)/AVG(Sales)`).
+- **Charts:** Three KPI cards (Total Revenue, Total COGS, Gross Profit Margin %), Revenue by Segment bar chart, Monthly Expense Trend line chart, Top 10 Products horizontal bar chart, and Discount Impact scatter plot — all connected to global Year / Segment / Country filters.
+- **Row-Level Security:** Superset's built-in RLS rules restrict rows by `Segment` field per role (`segment_manager_*`); Finance Admins retain unrestricted access.
+- **Ingestion:** The merged dataset produced by `api_integration.py` is loaded via `pandas.to_sql()` and automatically reflected in all dashboard charts on refresh.
 
 ---
 
@@ -119,12 +129,12 @@ See [`docs/data_governance.md`](docs/data_governance.md) for the full policy.
 ## 🛠️ Tech Stack
 
 ```
-ETL & Data Wrangling : Alteryx Designer 23.x, Python 3.11 (Pandas, NumPy)
-Data Storage         : CSV / Excel (simulated data lake)
-BI & Visualization   : Tableau Desktop 2024.x
+ETL & Data Wrangling : Apache Superset, REST APIs (Python requests), Python 3.11 (Pandas, NumPy)
+Data Storage         : CSV / SQL Database (PostgreSQL / SQLite)
+BI & Visualization   : Apache Superset (KPI dashboards), Tableau Desktop 2024.x
 Version Control      : Git / GitHub
-Data Quality         : Alteryx Data Profiling Tool, Python assertions
-Governance           : Tableau Server Row-Level Security (User Filters)
+Data Quality         : Python assertions, Pandas profiling
+Governance           : Superset Row-Level Security (RLS rules), Tableau Server User Filters
 ```
 
 

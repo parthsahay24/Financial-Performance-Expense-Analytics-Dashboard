@@ -2,3 +2,7 @@ pandas==2.2.0
 numpy==1.26.4
 openpyxl==3.1.2
 python-dateutil==2.8.2
+requests==2.32.3          # REST API data fetching (api_integration.py)
+python-dotenv==1.0.1      # Load API credentials from .env file
+# json                    # Built-in stdlib — no install needed
+# apache-superset         # Optional: install separately via `pip install apache-superset` for local Superset instance
